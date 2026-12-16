@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>João Guerra, software developer</title>
+  <meta name="description" content="João Guerra is a software developer building web applications, backend systems and AI integrations.">
+  <meta property="og:title" content="João Guerra, software developer">
+  <meta property="og:description" content="Web applications, backend systems and AI integrations.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="style.css">
+  <script src="agent.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="name" href="#main">João Guerra</a>
+    <nav aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+      <a href="Joao_Guerra_CV.pdf" target="_blank" rel="noopener">Resume</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="intro wrap">
+      <div>
+        <h1>I'm João, a&nbsp;software&nbsp;developer.</h1>
+        <p>I have a degree in Computer Engineering and I work full&#8209;stack. I like putting AI to work inside real applications: agents, computer vision, language processing and generative AI.</p>
+        <p class="actions">
+          <a class="button" href="Joao_Guerra_CV.pdf" target="_blank" rel="noopener">Open my resume</a>
+          <a href="#projects">See my projects</a>
+        </p>
+      </div>
+
+      <div id="agent" class="agent" hidden>
+        <h2>Ask my portfolio</h2>
+        <div id="agent-log" class="log" role="log" tabindex="0" aria-label="Conversation">
+          <p class="answer">Pick a question or write your own. I'll answer, then take you to the right part of the page. I'm a small script in your browser, not a language model.</p>
+        </div>
+        <div id="agent-menu" class="menu">
+          <button type="button">What has João built with AI?</button>
+          <button type="button">Which projects use React?</button>
+          <button type="button">What is the tech stack?</button>
+          <button type="button">Where has João worked?</button>
+          <button type="button">How do I get in touch?</button>
+        </div>
+        <form id="agent-form">
+          <input id="agent-input" type="text" maxlength="120" autocomplete="off" aria-label="Your question" placeholder="Ask about a project or skill">
+          <button class="button" type="submit">Ask</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="projects" class="wrap">
+      <h2 tabindex="-1">Projects</h2>
+      <p id="filter-bar" class="filter-bar" hidden>
+        <span>Showing first: <strong></strong></span>
+        <button id="show-all" type="button">Show all</button>
+      </p>
+      <div class="projects">
+
+        <article id="bid-and-go" class="project wide">
+          <svg class="art" viewBox="0 0 480 270" aria-hidden="true">
+            <path class="soft" d="M24 70h74v200H24zM106 110h74v160h-74zM188 150h74v120h-74zM270 190h74v80h-74z"/>
+            <path class="accent" d="M352 226h104v44H352z"/>
+            <path class="main" d="M360 172h54v38h-54zM418 184h18l12 14v12h-30z"/>
+            <circle class="main ring" cx="376" cy="215" r="10"/><circle class="main ring" cx="430" cy="215" r="10"/>
+          </svg>
+          <div>
+            <h3><a href="https://github.com/LDSGrupo04" target="_blank" rel="noopener">Bid&amp;Go</a></h3>
+            <p>A logistics platform for web and mobile where transport jobs are settled by reverse auction: the price goes down with each bid.</p>
+            <p>The work centred on a REST API, system integration and real-time order management.</p>
+            <p class="tech">C#, .NET Core, React, Flutter, SQL</p>
+          </div>
+        </article>
+
+        <article id="ridemate" class="project">
+          <svg class="art" viewBox="0 0 480 270" aria-hidden="true">
+            <path class="road" d="M-10 70H490M-10 190H490M90-10V280M230-10V280M390-10V280M230 190L390 70"/>
+            <path class="route" d="M90 222V190H230L390 70"/>
+            <circle class="main" cx="90" cy="226" r="13"/>
+            <path class="accent" d="M390 76C372 54 366 46 366 34a24 24 0 0 1 48 0C414 46 408 54 390 76Z"/>
+            <circle class="main" cx="390" cy="34" r="8"/>
+          </svg>
+          <div>
+            <h3><a href="https://github.com/JoaoGuerra16/ridemate-android" target="_blank" rel="noopener">RideMate</a></h3>
+            <p>An Android app that coordinates shared rides between drivers and passengers, with seat requests, pickup points and routes on the map. It is offline-first: a local Room database syncs with Firestore.</p>
+            <p class="tech">Kotlin, Jetpack Compose, Room, Firebase, Google Maps SDK</p>
+          </div>
+        </article>
+
+        <article id="game-agent" class="project">
+          <svg class="art" viewBox="0 0 480 270" aria-hidden="true">
+            <path class="soft" d="M76 178v-44l34-28 34 28v44zM346 164v-36a28 28 0 0 1 56 0v36z"/>
+            <path class="accent" d="M206 96h60v52h-60z"/>
+            <path class="line" d="M62 112V92h20M138 92h20v20M158 172v20h-20M82 192H62v-20M332 106V86h20M396 86h20v20M416 158v20h-20M352 178h-20v-20"/>
+            <path class="line thick" d="M186 98V76h22M264 76h22v22M286 146v22h-22M208 168h-22v-22"/>
+            <path class="main ring" d="M244 124l58 60-26 2 14 30-14 7-14-31-18 18z"/>
+          </svg>
+          <div>
+            <h3><a href="https://github.com/JoaoGuerra16/autonomous-ai-game-agent" target="_blank" rel="noopener">Autonomous AI game agent</a></h3>
+            <p>An agent that plays Clash of Clans by looking at the screen. YOLOv8 finds the buildings, PaddleOCR reads the resources, and a rule-based system decides where to click. It started as a team project; this is my own version.</p>
+            <p class="tech">Python, YOLOv8, PaddleOCR, OpenCV, PyAutoGUI</p>
+          </div>
+        </article>
+
+        <article id="pathfinding" class="project">
+          <svg class="art" viewBox="0 0 480 270" aria-hidden="true">
+            <path class="edge" d="M70 140L170 60L300 70L410 130M70 140L160 210L290 200L410 130M170 60L160 210M170 60L290 200M300 70L290 200"/>
+            <path class="route" d="M70 140L170 60L290 200L410 130"/>
+            <g class="soft"><circle cx="300" cy="70" r="17"/><circle cx="160" cy="210" r="17"/></g>
+            <g class="main"><circle cx="70" cy="140" r="20"/><circle cx="170" cy="60" r="17"/><circle cx="290" cy="200" r="17"/></g>
+            <circle class="accent" cx="410" cy="130" r="24"/>
+          </svg>
+          <div>
+            <h3><a href="https://github.com/JoaoGuerra16/java-graph-pathfinding-engine" target="_blank" rel="noopener">Graph and pathfinding engine</a></h3>
+            <p>A Java engine that models a domain as a weighted graph and calculates routes through it. I wrote every data structure from scratch, from lists and queues to trees and heaps.</p>
+            <p class="tech">Java 17, Gradle, JUnit 5</p>
+          </div>
+        </article>
+
+        <article id="document-analyzer" class="project">
+          <svg class="art" viewBox="0 0 480 270" aria-hidden="true">
+            <path class="paper" d="M80 36h110l40 40v158H80z"/>
+            <path class="soft" d="M190 36l40 40h-40z"/>
+            <path class="edge" d="M104 96h70M104 120h102M104 192h102M104 212h64"/>
+            <path class="accent" d="M98 140h114v32H98z"/>
+            <path class="line" d="M212 156h62"/>
+            <path class="main" d="M274 98h136v92H318l-26 26v-26h-18z"/>
+            <path class="on-main" d="M296 128h92M296 156h60"/>
+          </svg>
+          <div>
+            <h3><a href="https://github.com/JoaoGuerra16/ai-document-analyzer" target="_blank" rel="noopener">AI document analyzer</a></h3>
+            <p><strong>In development.</strong> A retrieval-augmented system for uploading PDFs and asking questions about them in a chat.</p>
+            <p class="tech">FastAPI, React, ChromaDB, LLMs</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience" class="wrap">
+      <h2 tabindex="-1">Experience and education</h2>
+      <ol class="timeline">
+        <li id="mitmynid">
+          <p class="when">Feb 2026 to May 2026</p>
+          <div>
+            <h3>Software engineering intern, MITMYNID</h3>
+            <p>I worked full-stack on a clinical web platform built with React-Admin, LoopBack 4 and PostgreSQL. I integrated computer vision and NLP microservices, and added generative AI through the Google Gemini API.</p>
+          </div>
+        </li>
+        <li id="degree">
+          <p class="when">2022 to 2026</p>
+          <div>
+            <h3>Bachelor's degree in Computer Engineering</h3>
+            <p>Escola Superior de Tecnologia e Gestão, Felgueiras</p>
+          </div>
+        </li>
+        <li id="activelink">
+          <p class="when">Feb 2022 to Jul 2022</p>
+          <div>
+            <h3>IT support intern, Activelink</h3>
+            <p>I repaired and maintained computer equipment, gave customers technical support, and ran penetration tests on FTP and SMB services.</p>
+          </div>
+        </li>
+        <li id="diploma">
+          <p class="when">2020 to 2022</p>
+          <div>
+            <h3>Higher Professional Diploma in Cybersecurity, Networks and IT Systems</h3>
+            <p>Escola Superior de Tecnologia e Gestão, Felgueiras</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="skills" class="wrap">
+      <h2 tabindex="-1">Skills</h2>
+      <dl>
+        <div><dt>Languages</dt><dd>JavaScript, TypeScript, Python, C#, Kotlin, Java</dd></div>
+        <div><dt>Front end</dt><dd>React, React-Admin, HTML, CSS</dd></div>
+        <div><dt>Back end</dt><dd>Node.js, LoopBack 4, REST APIs, FastAPI, .NET Core</dd></div>
+        <div><dt>AI</dt><dd>Computer vision, NLP, generative AI, PyTorch</dd></div>
+        <div><dt>Data and tools</dt><dd>PostgreSQL, Firebase, Docker, Git, Scrum, Figma</dd></div>
+        <div id="spoken"><dt>Spoken languages</dt><dd>Portuguese (native), English (B2)</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <a id="back" class="button back" href="#agent" hidden>Back to the agent</a>
+
+  <footer id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p>Message me on <a href="https://www.linkedin.com/in/guerra-joao/" target="_blank" rel="noopener">LinkedIn</a>, or see more of my code on <a href="https://github.com/JoaoGuerra16" target="_blank" rel="noopener">GitHub</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>
