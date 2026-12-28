@@ -53,97 +53,6 @@
     return ol;
   };
 
-  // ---- activity graph: reads contributions.json, which a daily GitHub Action keeps up to date ----
-  const DATA_URL =
-    location.hostname === "localhost" || location.hostname === "127.0.0.1"
-      ? "contributions.json"
-      : "https://raw.githubusercontent.com/JoaoGuerra16/JoaoGuerra16/main/contributions.json";
-  const SVG_NS = "http://www.w3.org/2000/svg";
-  const svgEl = (tag, attrs) => {
-    const e = document.createElementNS(SVG_NS, tag);
-    Object.entries(attrs || {}).forEach(([k, v]) => e.setAttribute(k, v));
-    return e;
-  };
-  let activityData = null;
-  const loadActivity = () =>
-    activityData
-      ? Promise.resolve(activityData)
-      : fetch(DATA_URL)
-          .then((r) => {
-            if (!r.ok) throw new Error(r.status);
-            return r.json();
-          })
-          .then((d) => (activityData = d));
-
-  const prettyDate = (iso) =>
-    new Date(iso + "T12:00:00").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
-  const countText = (n) => (n === 0 ? "No contributions" : n === 1 ? "1 contribution" : n + " contributions");
-
-  function drawActivity(data) {
-    const CELL = 12, GAP = 3, LEFT = 32, TOP = 22, STEP = CELL + GAP;
-    const days = data.days;
-    const start = new Date(days[0][0] + "T12:00:00");
-    start.setDate(start.getDate() - start.getDay()); // the Sunday that starts the first column
-    const col = (iso) => Math.floor((new Date(iso + "T12:00:00") - start) / 864e5 / 7);
-    const weeks = col(days[days.length - 1][0]) + 1;
-    const W = LEFT + weeks * STEP;
-    const H = TOP + 7 * STEP;
-
-    const wrap = el("div", "activity");
-    const scroll = el("div", "graph-scroll");
-    const tip = el("div", "tip");
-    tip.hidden = true;
-    const s = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img", "aria-label": `${data.total} contributions on GitHub in the last year. Hover over a day to see its count.` });
-
-    const label = (x, y, text) => {
-      const t = svgEl("text", { x, y, class: "gtext" });
-      t.textContent = text;
-      s.append(t);
-    };
-    [["Mon", 1], ["Wed", 3], ["Fri", 5]].forEach(([t, r]) => label(0, TOP + r * STEP + CELL - 2, t));
-
-    let month = -1;
-    days.forEach(([iso, count, level]) => {
-      const d = new Date(iso + "T12:00:00");
-      const x = LEFT + col(iso) * STEP;
-      const y = TOP + d.getDay() * STEP;
-      if (d.getDay() === 0 && d.getDate() <= 7 && d.getMonth() !== month) {
-        label(x, TOP - 8, d.toLocaleDateString("en-GB", { month: "short" }));
-        month = d.getMonth();
-      }
-      const r = svgEl("rect", { x, y, width: CELL, height: CELL, rx: 3, class: "g g" + level, "data-n": count, "data-d": iso });
-      s.append(r);
-    });
-
-    const show = (r) => {
-      const box = r.getBoundingClientRect();
-      const base = wrap.getBoundingClientRect();
-      tip.textContent = `${countText(+r.dataset.n)} on ${prettyDate(r.dataset.d)}`;
-      tip.hidden = false;
-      tip.style.left = box.left - base.left + box.width / 2 + "px";
-      tip.style.top = box.top - base.top - 8 + "px";
-    };
-    s.addEventListener("pointerover", (e) => e.target.classList.contains("g") && show(e.target));
-    s.addEventListener("pointerdown", (e) => e.target.classList.contains("g") && show(e.target));
-    s.addEventListener("pointerleave", () => (tip.hidden = true));
-    scroll.addEventListener("scroll", () => (tip.hidden = true));
-    scroll.append(s);
-
-    const legend = el("div", "legend");
-    legend.append(el("span", null, "Less"));
-    for (let i = 0; i < 5; i++) legend.append(el("span", "swatch g" + i));
-    legend.append(el("span", null, "More"));
-
-    const active = days.filter((d) => d[1] > 0).length;
-    const best = days.reduce((a, b) => (b[1] > a[1] ? b : a));
-    const stats = [el("p", "line", `${data.total} contributions in the last year, on ${active} different days.`)];
-    if (best[1] > 0) stats.push(el("p", "line", `Busiest day: ${countText(best[1])} on ${prettyDate(best[0])}.`));
-
-    wrap.append(...stats, scroll, tip, legend, el("p", "hint", "Hover over a day (or tap it) to see how much I committed."));
-    requestAnimationFrame(() => (scroll.scrollLeft = scroll.scrollWidth)); // show the newest weeks first on small screens
-    return wrap;
-  }
-
   const ids = C.projects.map((p) => p.id);
 
   function findProject(query) {
@@ -200,7 +109,6 @@
           ["experience", "Work experience, as a timeline"],
           ["education", "Education, as a timeline"],
           ["skills", "Technologies and languages"],
-          ["activity", "My GitHub activity, day by day"],
           ["resume", "Download my CV (PDF)"],
           ["contact", "LinkedIn and GitHub"],
           ["clear", "Clear the console"],
@@ -277,21 +185,6 @@
           list.append(row);
         });
         return { node: box(list), next: ["projects", "resume", "contact"] };
-      },
-    },
-
-    activity: {
-      about: "GitHub activity",
-      run() {
-        const slot = box(el("p", "hint", "Loading activity..."));
-        loadActivity()
-          .then((d) => slot.replaceChildren(drawActivity(d)))
-          .catch(() => {
-            const p = el("p", "line", "I could not load the activity right now. You can see it on ");
-            p.append(link("my GitHub profile", C.github), document.createTextNode("."));
-            slot.replaceChildren(p);
-          });
-        return { node: slot, next: ["projects", "contact", "resume"] };
       },
     },
 

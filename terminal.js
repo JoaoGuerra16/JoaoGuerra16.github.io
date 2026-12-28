@@ -13,7 +13,7 @@
 
   const fine = matchMedia("(pointer: fine)").matches;
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const TABS = ["about", "projects", "experience", "education", "skills", "activity", "resume", "contact"];
+  const TABS = ["about", "projects", "experience", "education", "skills", "resume", "contact"];
   const NAMES = [...Object.keys(commands).filter((n) => !commands[n].hidden), "clear"];
   const START = ["about", "projects", "experience", "skills", "resume", "contact"];
 
