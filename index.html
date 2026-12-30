@@ -1,47 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>João Guerra, developer console</title>
-  <meta name="description" content="João Guerra is a software developer. Explore his projects, experience and skills in an interactive console.">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0f1211">
-  <link rel="stylesheet" href="style.css?v=4">
-  <script src="content.js?v=2" defer></script>
-  <script src="commands.js?v=4" defer></script>
-  <script src="terminal.js?v=4" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>João Guerra · Software engineer</title>
+<meta name="description" content="João Guerra, full-stack developer putting AI into real applications. Projects, experience, education and CV.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="João Guerra · Software engineer">
+<meta property="og:description" content="Full-stack developer putting AI into real applications. Projects, experience, education and CV.">
+<meta property="og:url" content="https://joaoguerra16.github.io/">
+<meta property="og:image" content="https://joaoguerra16.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="João Guerra, full-stack developer putting AI into real applications.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d1f1c'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23f7f5ef'%3EJG%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=21">
+<script src="content.js?v=21" defer></script>
+<script src="scenes.js?v=21" defer></script>
+<script src="search.js?v=21" defer></script>
+<script src="app.js?v=21" defer></script>
 </head>
-<body>
-  <main class="window" aria-label="Developer console">
-    <header class="titlebar">
-      <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span class="title">joao@portfolio <b>~/console</b></span>
-    </header>
-
-    <nav id="tabs" class="tabs" aria-label="Commands"></nav>
-
-    <div id="screen" class="screen">
-      <div id="out" role="log" aria-live="polite" aria-label="Console output">
-        <noscript>
-          <p class="line">This portfolio is an interactive console and needs JavaScript.
-            You can find João on <a href="https://www.linkedin.com/in/guerra-joao/">LinkedIn</a>
-            and <a href="https://github.com/JoaoGuerra16">GitHub</a>, or open his
-            <a href="Joao_Guerra_CV.pdf">resume</a>.</p>
-        </noscript>
-      </div>
-    </div>
-
-    <div class="nextbar">
-      <span class="next-label">Try next</span>
-      <div id="next" class="next"></div>
-    </div>
-
-    <form id="form" class="prompt" autocomplete="off">
-      <label for="input" class="ps">❯</label>
-      <input id="input" type="text" maxlength="80" spellcheck="false" autocapitalize="none" autocorrect="off" enterkeyhint="go" placeholder="Type a command, e.g. help">
-      <button class="send" type="submit">Run</button>
-    </form>
-  </main>
+<body data-page="home">
+<header id="top"></header>
+<main id="main"></main>
+<noscript><main><p>This site needs JavaScript. You can reach me on <a href="https://www.linkedin.com/in/guerra-joao/">LinkedIn</a> or <a href="https://github.com/JoaoGuerra16">GitHub</a>, or read my <a href="Joao_Guerra_CV.pdf">CV</a>.</p></main></noscript>
+<footer id="foot"></footer>
 </body>
 </html>
